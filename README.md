@@ -1,5 +1,5 @@
 # GSoC Haven
-
+ 
 > **Unofficial Community Resource:** GSoC Haven is an independent open-source preparation tool built for students and contributors. It has **no official affiliation, endorsement, or relation with Google or Google Summer of Code (GSoC)**.
 
 **GSoC Haven** helps aspiring contributors discover **2024–2026 & repeated GSoC organizations**, filter repositories by **tech stack**, **program year**, and **live activity**, explore **past GSoC projects**, and jump directly into **open issues**—all without needing a database.
