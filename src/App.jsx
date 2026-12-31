@@ -27,6 +27,7 @@ import {
   ALL_CATEGORIES,
 } from './data/gsocOrgs'
 import OrgModal from './components/OrgModal'
+import GiveawayPage from './pages/GiveawayPage'
 
 function BrandLogo() {
   return (
@@ -194,6 +195,22 @@ function getMergedPrsToday(org) {
 }
 
 export default function App() {
+  const [pathname, setPathname] = useState(() => window.location.pathname)
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname)
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  const navigate = (to) => {
+    if (window.location.pathname !== to) {
+      window.history.pushState({}, '', to)
+      setPathname(to)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+
   const [search, setSearch] = useState('')
   const [selectedTech, setSelectedTech] = useState('All')
   const [selectedYear, setSelectedYear] = useState('All')
@@ -331,6 +348,10 @@ export default function App() {
     document.getElementById('finder')?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  if (pathname.replace(/\/+$/, '') === '/giveaway') {
+    return <GiveawayPage onNavigateHome={() => navigate('/')} />
+  }
+
   return (
     <div className="min-h-screen bg-white text-slate-900">
       {/* Top Navbar matching reference */}
@@ -361,6 +382,16 @@ export default function App() {
             </a>
             <a href="#ecwoc" className="hover:text-slate-900 transition">
               ECWoC
+            </a>
+            <a
+              href="/giveaway"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate('/giveaway')
+              }}
+              className="inline-flex items-center gap-1 text-amber-700 font-semibold hover:text-amber-900 transition"
+            >
+              .xyz Giveaway
             </a>
             <a href="#prep" className="hover:text-slate-900 transition">
               Prep Guide
