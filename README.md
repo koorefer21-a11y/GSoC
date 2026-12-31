@@ -4,7 +4,7 @@
 
 **GSoC Haven** helps aspiring contributors discover **2024–2026 & repeated GSoC organizations**, filter repositories by **tech stack**, **program year**, and **live activity**, explore **past GSoC projects**, and jump directly into **open issues**—all without needing a database.
 
---- 
+---  
 
 ## Features
 
